@@ -1,0 +1,47 @@
+services:
+  shard1:
+    image: postgres:16-alpine
+    container_name: shard1
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: ecommerce_db
+    ports:
+      - "5431:5432"
+    volumes:
+      - ./sql/init-shard1.sql:/docker-entrypoint-initdb.d/init.sql
+      - shard1_data:/var/lib/postgresql/data
+
+  shard2:
+    image: postgres:16-alpine
+    container_name: shard2
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: ecommerce_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./sql/init-shard2.sql:/docker-entrypoint-initdb.d/init.sql
+      - shard2_data:/var/lib/postgresql/data
+
+  shard3:
+    image: postgres:16-alpine
+    container_name: shard3
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: ecommerce_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./sql/init-shard3.sql:/docker-entrypoint-initdb.d/init.sql
+      - shard3_data:/var/lib/postgresql/data
+
+volumes:
+  shard1_data:
+  shard2_data:
+  shard3_data:

@@ -1,0 +1,14 @@
+{
+  "name": "tugas-db-terdistribusi",
+  "version": "1.0.0",
+  "description": "Aplikasi Web E-Commerce Berbasis Database Terdistribusi 3 Shard PostgreSQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "pg": "^8.12.0"
+  }
+}
